@@ -1,0 +1,177 @@
+User: # Task: Add Type Hints to fake-useragent Package
+
+## Problem / Background
+
+The `fake-useragent` package currently lacks type annotations. When users configure their IDE with strict type checking (e.g., Pylance with `typeCheckingMode: strict`), they receive warnings that the package has no type stubs:
+
+```
+Import "fake_useragent" could not be resolved from source and no stub file was found
+```
+
+This creates a poor developer experience:
+- No autocomplete suggestions for function parameters and return types
+- No inline documentation in IDEs
+- Type checkers cannot verify correct usage of the library
+- Users in type-checked projects see persistent warnings
+
+The package should be updated to include inline type hints so that static type checkers recognize it as a typed package.
+
+## Repository Structure (Given)
+
+```
+src/
+└── fake_useragent/
+    ├── __init__.py
+    ├── errors.py
+    ├── fake.py           # Main FakeUserAgent class
+    ├── log.py
+    ├── settings.py
+    ├── utils.py          # Utility functions including load()
+    └── data/
+        └── browsers.json
+
+tests/
+└── test_type_hints.py    # Tests to verify type hints
+```
+
+## Scope & Constraints
+
+**Allowed:**
+- Add type annotations to function parameters and return types
+- Add TypedDict definitions to describe data structures
+- Add the `py.typed` marker file to indicate this is a typed package
+- Modify `pyproject.toml` to include `py.typed` in package data
+
+**Not Allowed:**
+- Changing the existing functionality or behavior
+- Refactoring code structure
+- Modifying test logic (only run existing tests)
+
+## Tasks
+
+1. Make the package recognizable as a typed package by static type checkers
+2. Add appropriate type annotations to utility functions
+3. Add type annotations to the main `FakeUserAgent` class methods and properties
+4. Define a TypedDict to describe the browser user agent data structure
+5. Run tests to verify the implementation:
+   ```bash
+   pip install -e ".[dev]"
+   pytest tests/test_type_hints.py -v
+   ```
+
+## Testing Requirements
+
+The tests in `test_type_hints.py` verify:
+- The package is marked as typed (PEP 561 compliant)
+- Functions have proper type annotations
+- A TypedDict exists for browser data
+- Class methods and properties have return type annotations
+
+All tests should pass after the improvement is implemented.
+
+## Environment & Deliverables
+
+- **Environment**: Windows 10+ / Python 3.10+
+- **Deliverables**:
+  - Modified source files with type annotations
+  - New marker file for typed package
+  - All tests passing
+
+**Note**: Directly modify the files and run tests. Do not output diffs or patches.
+
+
+GitHub Copilot: I’m going to (1) inspect the current package/test expectations, (2) add `py.typed` + pyproject packaging config, (3) add minimal inline type hints + a `TypedDict` without changing behavior, then (4) install editable deps and run the provided pytest to confirm everything passes.
+
+Created 5 todos
+
+Next I’ll quickly read the existing modules and the type-hint test to match exactly what it expects.
+
+Read [](file:///d%3A/Bug%20Bash/API/2026-02/case_26_02_02/gpt-5.2/v-owenhu_26_02_02/feature_case/tests/test_type_hints.py)
+
+Read [](file:///d%3A/Bug%20Bash/API/2026-02/case_26_02_02/gpt-5.2/v-owenhu_26_02_02/feature_case/src/fake_useragent/__init__.py)
+
+Read [](file:///d%3A/Bug%20Bash/API/2026-02/case_26_02_02/gpt-5.2/v-owenhu_26_02_02/feature_case/src/fake_useragent/utils.py)
+
+Read [](file:///d%3A/Bug%20Bash/API/2026-02/case_26_02_02/gpt-5.2/v-owenhu_26_02_02/feature_case/src/fake_useragent/fake.py)
+
+Got it — the tests are very specific about what must be typed (TypedDict name/location, certain `FakeUserAgent` methods/props having annotations, and a `py.typed` marker). Next I’ll inspect `pyproject.toml` and the remaining modules so the packaging + annotations match the existing structure.
+
+Read [](file:///d%3A/Bug%20Bash/API/2026-02/case_26_02_02/gpt-5.2/v-owenhu_26_02_02/feature_case/pyproject.toml)
+
+Read [](file:///d%3A/Bug%20Bash/API/2026-02/case_26_02_02/gpt-5.2/v-owenhu_26_02_02/feature_case/src/fake_useragent/errors.py)
+
+Read [](file:///d%3A/Bug%20Bash/API/2026-02/case_26_02_02/gpt-5.2/v-owenhu_26_02_02/feature_case/src/fake_useragent/settings.py)
+
+Read [](file:///d%3A/Bug%20Bash/API/2026-02/case_26_02_02/gpt-5.2/v-owenhu_26_02_02/feature_case/src/fake_useragent/log.py)
+
+Starting: *Mark package as typed* (2/5)
+
+Now I’ll add the PEP 561 `py.typed` marker and update packaging config so it’s included in the built/installable distribution.
+
+Created [](file:///d%3A/Bug%20Bash/API/2026-02/case_26_02_02/gpt-5.2/v-owenhu_26_02_02/feature_case/src/fake_useragent/py.typed)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Starting: *Add TypedDict for browser data* (3/5)
+
+Next I’ll add the `BrowserUserAgentData` TypedDict to utils.py (as the tests require) and then layer in the minimal inline annotations in utils.py and fake.py to satisfy strict type checkers without changing runtime behavior.
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Starting: *Install dev deps and run tests* (5/5)
+
+Type hints + `py.typed` are in place; next I’ll set up the Python environment and run the exact install + pytest commands you specified to confirm the tests pass.
+
+Configuring a Python Environment
+Completed with input: {
+  "resourcePath": "D:\\Bug Bash\\API\\2026-02\\case_26_02_02\\gpt-5.2\\v-owenhu_26_02_02\\feature_case"
+}
+
+Creating a Virtual Environment
+Completed with input: {
+  "resourcePath": "D:\\Bug Bash\\API\\2026-02\\case_26_02_02\\gpt-5.2\\v-owenhu_26_02_02\\feature_case"
+}
+
+Ran terminal command: "D:/Bug Bash/API/2026-02/case_26_02_02/gpt-5.2/v-owenhu_26_02_02/.venv/Scripts/python.exe" -m pip install -e ".[dev]"
+
+Install failed due to PowerShell parsing the quoted executable path as a string; I’ll rerun using PowerShell’s call operator (`&`) from the feature_case directory, then run the pytest command.
+
+Ran terminal command: Set-Location "D:\Bug Bash\API\2026-02\case_26_02_02\gpt-5.2\v-owenhu_26_02_02\feature_case"; & "D:/Bug Bash/API/2026-02/case_26_02_02/gpt-5.2/v-owenhu_26_02_02/.venv/Scripts/python.exe" -m pip install -e ".[dev]"
+
+Ran terminal command: Set-Location "D:\Bug Bash\API\2026-02\case_26_02_02\gpt-5.2\v-owenhu_26_02_02\feature_case"; & "D:/Bug Bash/API/2026-02/case_26_02_02/gpt-5.2/v-owenhu_26_02_02/.venv/Scripts/python.exe" -m pytest tests/test_type_hints.py -v
+
+Completed: *Install dev deps and run tests* (5/5)
+
+**What changed**
+- Added PEP 561 marker file: src/fake_useragent/py.typed
+- Updated package data so `py.typed` ships with the distribution: pyproject.toml
+- Added `BrowserUserAgentData` `TypedDict` plus `load()` return type: src/fake_useragent/utils.py
+- Added inline type annotations for `FakeUserAgent` constructor, methods, and properties: src/fake_useragent/fake.py
+
+**Tests**
+- Ran `pip install -e ".[dev]"` and `pytest test_type_hints.py -v`
+- Result: `9 passed`
+
+Want me to also run the full test suite (`pytest -q`) or keep it scoped to the provided type-hint tests?
+
+Made changes.

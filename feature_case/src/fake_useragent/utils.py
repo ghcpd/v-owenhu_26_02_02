@@ -1,5 +1,6 @@
 import json
 import sys
+from typing import Any, List, Tuple, TypedDict
 
 # We need files() from Python 3.10 or higher
 if sys.version_info >= (3, 10):
@@ -10,13 +11,25 @@ else:
 from fake_useragent.errors import FakeUserAgentError
 from fake_useragent.log import logger
 
-str_types = (str,)
+
+class BrowserUserAgentData(TypedDict, total=False):
+    useragent: str
+    percent: float
+    type: str
+    system: str
+    browser: str
+    version: float
+    os: str
+
+
+str_types: Tuple[type[str], ...] = (str,)
 
 
 # Load all lines from browser.json file
 # Returns array of objects
-def load():
-    data, ret = [], None
+def load() -> List[BrowserUserAgentData]:
+    data: List[BrowserUserAgentData] = []
+    ret: Any = None
     try:
         json_lines = (
             ilr.files("fake_useragent.data").joinpath("browsers.json").read_text()
