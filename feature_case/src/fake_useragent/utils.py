@@ -1,5 +1,6 @@
 import json
 import sys
+from typing import TypedDict
 
 # We need files() from Python 3.10 or higher
 if sys.version_info >= (3, 10):
@@ -13,9 +14,20 @@ from fake_useragent.log import logger
 str_types = (str,)
 
 
+class BrowserUserAgentData(TypedDict):
+    """Type definition for browser user agent data structure."""
+    useragent: str
+    percent: float
+    type: str
+    system: str
+    browser: str
+    version: float
+    os: str
+
+
 # Load all lines from browser.json file
 # Returns array of objects
-def load():
+def load() -> list[BrowserUserAgentData]:
     data, ret = [], None
     try:
         json_lines = (
