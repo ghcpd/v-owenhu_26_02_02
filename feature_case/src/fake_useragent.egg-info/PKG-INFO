@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: fake-useragent
+Version: 1.5.1
+Summary: Up-to-date simple useragent faker with real world database
+Author-email: Melroy van den Berg <melroy@melroy.org>, Victor Kovtun <hellysmile@gmail.com>
+Requires-Python: >=3.9
+Requires-Dist: importlib-resources>=5.0; python_version < "3.10"
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
