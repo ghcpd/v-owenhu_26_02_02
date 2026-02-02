@@ -20,4 +20,4 @@ dev = ["pytest"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-fake_useragent = ["data/*.json"]
+fake_useragent = ["data/*.json", "py.typed"]
