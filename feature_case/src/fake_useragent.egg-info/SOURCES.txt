@@ -3,6 +3,7 @@ src/fake_useragent/__init__.py
 src/fake_useragent/errors.py
 src/fake_useragent/fake.py
 src/fake_useragent/log.py
+src/fake_useragent/py.typed
 src/fake_useragent/settings.py
 src/fake_useragent/utils.py
 src/fake_useragent.egg-info/PKG-INFO
