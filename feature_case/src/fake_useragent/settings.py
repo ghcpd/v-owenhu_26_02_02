@@ -1,17 +1,20 @@
+from __future__ import annotations
+
 from importlib import metadata
+from typing import Dict, List
 
-__version__ = metadata.version("fake-useragent")
+__version__: str = metadata.version("fake-useragent")
 
-REPLACEMENTS = {
+REPLACEMENTS: Dict[str, str] = {
     " ": "",
     "_": "",
 }
 
-OS_REPLACEMENTS = {
+OS_REPLACEMENTS: Dict[str, List[str]] = {
     "windows": ["win10", "win7"],
 }
 
-SHORTCUTS = {
+SHORTCUTS: Dict[str, str] = {
     "microsoft edge": "edge",
     "google": "chrome",
     "googlechrome": "chrome",

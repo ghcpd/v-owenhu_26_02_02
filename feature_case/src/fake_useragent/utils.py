@@ -1,5 +1,8 @@
+from __future__ import annotations
+
 import json
 import sys
+from typing import List, TypedDict, cast
 
 # We need files() from Python 3.10 or higher
 if sys.version_info >= (3, 10):
@@ -10,21 +13,38 @@ else:
 from fake_useragent.errors import FakeUserAgentError
 from fake_useragent.log import logger
 
-str_types = (str,)
+
+class BrowserUserAgentData(TypedDict):
+    """Typed representation of a single row in ``browsers.json``."""
+
+    useragent: str
+    percent: float
+    type: str
+    system: str
+    browser: str
+    version: float
+    os: str
+
+
+BrowserUserAgentList = List[BrowserUserAgentData]
+
+# Tuple of acceptable string-like types used in isinstance checks
+str_types: tuple[type[str], ...] = (str,)
 
 
 # Load all lines from browser.json file
 # Returns array of objects
-def load():
-    data, ret = [], None
+def load() -> BrowserUserAgentList:
+    data: BrowserUserAgentList = []
+    ret: BrowserUserAgentList | None = None
     try:
         json_lines = (
             ilr.files("fake_useragent.data").joinpath("browsers.json").read_text()
         )
         for line in json_lines.splitlines():
-            data.append(json.loads(line))
+            data.append(cast(BrowserUserAgentData, json.loads(line)))
         ret = data
-    except Exception as exc:
+    except Exception as exc:  # pragma: no cover - fallback path
         # Empty data just to be sure
         data = []
         logger.warning(
@@ -39,9 +59,9 @@ def load():
             ) as file:
                 json_lines = file.read()
                 for line in json_lines.splitlines():
-                    data.append(json.loads(line))
+                    data.append(cast(BrowserUserAgentData, json.loads(line)))
             ret = data
-        except Exception as exc2:
+        except Exception as exc2:  # pragma: no cover - fallback path
             # Empty data just to be sure
             data = []
             logger.warning(
